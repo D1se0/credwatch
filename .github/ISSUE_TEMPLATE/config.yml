@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/D1se0/credwatch/security/advisories/new
+    about: Private reporting for issues that break CREDWATCH's read-only / offline / redaction promises

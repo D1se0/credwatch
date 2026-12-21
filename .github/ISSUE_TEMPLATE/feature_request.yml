@@ -1,0 +1,11 @@
+name: Feature or check request
+description: Suggest a new check, module or improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes: { label: What should CREDWATCH do?, description: "For a new check: what weakness, how to detect it read-only, severity, MITRE technique, how to fix it" }
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes: { label: Why is it useful in an audit or engagement? }

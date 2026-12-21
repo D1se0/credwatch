@@ -1,0 +1,890 @@
+[
+ {
+  "id": "CW-SYS-001",
+  "title": "System inventory collected",
+  "type": "Finding",
+  "severity": "INFO",
+  "module": "system_info",
+  "reference": ""
+ },
+ {
+  "id": "CW-CRED-000",
+  "title": "No probable plaintext secrets found",
+  "type": "Finding",
+  "severity": "INFO",
+  "module": "credential_audit",
+  "reference": ""
+ },
+ {
+  "id": "CW-CRED-998",
+  "title": "Scan truncated",
+  "type": "Finding",
+  "severity": "INFO",
+  "module": "credential_audit",
+  "reference": ""
+ },
+ {
+  "id": "CW-CRED-NNN",
+  "title": "Probable secrets in <file> (one finding per file)",
+  "type": "Finding",
+  "severity": "CRITICAL/HIGH/MEDIUM",
+  "module": "credential_audit",
+  "reference": "MITRE ATT&CK T1552.001 Credentials In Files"
+ },
+ {
+  "id": "CW-WSEC-001",
+  "title": "Windows Credential Manager inventory",
+  "type": "Finding",
+  "severity": "INFO",
+  "module": "windows_security",
+  "reference": "MITRE ATT&CK T1555.004 Windows Credential Manager"
+ },
+ {
+  "id": "CW-WSEC-001",
+  "title": "Credential Manager not readable",
+  "type": "Finding",
+  "severity": "INFO",
+  "module": "windows_security",
+  "reference": ""
+ },
+ {
+  "id": "CW-WSEC-002",
+  "title": "Saved RDP/domain credentials in Credential Manager",
+  "type": "check",
+  "severity": "MEDIUM",
+  "module": "windows_security",
+  "reference": "MITRE ATT&CK T1555.004"
+ },
+ {
+  "id": "CW-WSEC-010",
+  "title": "LSA protection (RunAsPPL)",
+  "type": "check",
+  "severity": "HIGH",
+  "module": "windows_security",
+  "reference": "MITRE T1003.001; Microsoft: Configure added LSA protection"
+ },
+ {
+  "id": "CW-WSEC-011",
+  "title": "WDigest cleartext credential caching",
+  "type": "check",
+  "severity": "CRITICAL",
+  "module": "windows_security",
+  "reference": "MITRE T1003.001; KB2871997"
+ },
+ {
+  "id": "CW-WSEC-012",
+  "title": "Credential Guard",
+  "type": "check",
+  "severity": "MEDIUM",
+  "module": "windows_security",
+  "reference": "Microsoft: Credential Guard overview"
+ },
+ {
+  "id": "CW-WSEC-013",
+  "title": "LAN Manager authentication level",
+  "type": "check",
+  "severity": "HIGH/MEDIUM",
+  "module": "windows_security",
+  "reference": "MITRE T1557.001; CIS Win11 Security Options"
+ },
+ {
+  "id": "CW-WSEC-014",
+  "title": "LM hash storage disabled",
+  "type": "check",
+  "severity": "HIGH",
+  "module": "windows_security",
+  "reference": "CIS Win11 Security Options"
+ },
+ {
+  "id": "CW-WSEC-015",
+  "title": "Anonymous enumeration of accounts/shares",
+  "type": "check",
+  "severity": "MEDIUM",
+  "module": "windows_security",
+  "reference": "CIS Win11 Security Options; MITRE T1087"
+ },
+ {
+  "id": "CW-WSEC-016",
+  "title": "Outgoing NTLM restriction policy",
+  "type": "Finding",
+  "severity": "INFO",
+  "module": "windows_security",
+  "reference": ""
+ },
+ {
+  "id": "CW-WSEC-020",
+  "title": "Kerberos encryption types",
+  "type": "Finding",
+  "severity": "INFO",
+  "module": "windows_security",
+  "reference": ""
+ },
+ {
+  "id": "CW-WSEC-020",
+  "title": "Kerberos weak encryption types",
+  "type": "check",
+  "severity": "MEDIUM",
+  "module": "windows_security",
+  "reference": "MITRE T1558.003"
+ },
+ {
+  "id": "CW-WSEC-021",
+  "title": "Cached domain logons",
+  "type": "check",
+  "severity": "LOW",
+  "module": "windows_security",
+  "reference": "MITRE T1003.005"
+ },
+ {
+  "id": "CW-WSEC-022",
+  "title": "Automatic logon with stored password",
+  "type": "check",
+  "severity": "CRITICAL",
+  "module": "windows_security",
+  "reference": "MITRE T1552.002"
+ },
+ {
+  "id": "CW-WSEC-030",
+  "title": "Windows Hello for Business / PIN",
+  "type": "Finding",
+  "severity": "INFO",
+  "module": "windows_security",
+  "reference": ""
+ },
+ {
+  "id": "CW-AUTH-000",
+  "title": "No suspicious authentication patterns",
+  "type": "Finding",
+  "severity": "INFO",
+  "module": "authentication_audit",
+  "reference": ""
+ },
+ {
+  "id": "CW-AUTH-001",
+  "title": "No authentication events in range",
+  "type": "Finding",
+  "severity": "INFO",
+  "module": "authentication_audit",
+  "reference": ""
+ },
+ {
+  "id": "CW-AUTH-NNN",
+  "title": "Brute force / password spraying / Kerberoasting / AS-REP exposure / lockouts / off-hours and public-IP logons",
+  "type": "Finding",
+  "severity": "CRITICAL/HIGH/MEDIUM/LOW",
+  "module": "authentication_audit",
+  "reference": "MITRE ATT&CK T1110; T1110.001; T1110.003; T1558.003; T1558.004; T1133"
+ },
+ {
+  "id": "CW-PWD-001",
+  "title": "Minimum password length",
+  "type": "check",
+  "severity": "INFO",
+  "module": "password_policy",
+  "reference": "CIS Microsoft Windows 11 Benchmark (Account Policies); NIST SP 800-63B"
+ },
+ {
+  "id": "CW-PWD-002",
+  "title": "Password complexity requirement",
+  "type": "check",
+  "severity": "MEDIUM/LOW",
+  "module": "password_policy",
+  "reference": "CIS Microsoft Windows 11 Benchmark (Account Policies); NIST SP 800-63B"
+ },
+ {
+  "id": "CW-PWD-003",
+  "title": "Maximum password age",
+  "type": "check",
+  "severity": "LOW",
+  "module": "password_policy",
+  "reference": "CIS Microsoft Windows 11 Benchmark (Account Policies); NIST SP 800-63B"
+ },
+ {
+  "id": "CW-PWD-004",
+  "title": "Minimum password age",
+  "type": "check",
+  "severity": "LOW",
+  "module": "password_policy",
+  "reference": "CIS Microsoft Windows 11 Benchmark (Account Policies); NIST SP 800-63B"
+ },
+ {
+  "id": "CW-PWD-005",
+  "title": "Password history",
+  "type": "check",
+  "severity": "MEDIUM/LOW",
+  "module": "password_policy",
+  "reference": "CIS Microsoft Windows 11 Benchmark (Account Policies); NIST SP 800-63B"
+ },
+ {
+  "id": "CW-PWD-006",
+  "title": "Account lockout threshold",
+  "type": "check",
+  "severity": "INFO",
+  "module": "password_policy",
+  "reference": "CIS Microsoft Windows 11 Benchmark (Account Policies); NIST SP 800-63B"
+ },
+ {
+  "id": "CW-PWD-007",
+  "title": "Lockout duration not applicable",
+  "type": "Finding",
+  "severity": "INFO",
+  "module": "password_policy",
+  "reference": ""
+ },
+ {
+  "id": "CW-PWD-007",
+  "title": "Account lockout duration",
+  "type": "check",
+  "severity": "LOW",
+  "module": "password_policy",
+  "reference": "CIS Microsoft Windows 11 Benchmark (Account Policies); NIST SP 800-63B"
+ },
+ {
+  "id": "CW-PWD-008",
+  "title": "Reset lockout counter window",
+  "type": "check",
+  "severity": "LOW",
+  "module": "password_policy",
+  "reference": "CIS Microsoft Windows 11 Benchmark (Account Policies); NIST SP 800-63B"
+ },
+ {
+  "id": "CW-PWD-009",
+  "title": "Reversible password encryption",
+  "type": "check",
+  "severity": "CRITICAL",
+  "module": "password_policy",
+  "reference": "CIS Microsoft Windows 11 Benchmark (Account Policies); NIST SP 800-63B"
+ },
+ {
+  "id": "CW-PWD-010",
+  "title": "Enabled local accounts that do not require a password",
+  "type": "check",
+  "severity": "HIGH",
+  "module": "password_policy",
+  "reference": "MITRE ATT&CK T1078.003"
+ },
+ {
+  "id": "CW-PWD-011",
+  "title": "Enabled local accounts with non-expiring passwords",
+  "type": "check",
+  "severity": "LOW",
+  "module": "password_policy",
+  "reference": "CIS Microsoft Windows 11 Benchmark (Account Policies); NIST SP 800-63B"
+ },
+ {
+  "id": "CW-PWD-012",
+  "title": "Local account passwords older than one year",
+  "type": "check",
+  "severity": "LOW",
+  "module": "password_policy",
+  "reference": "CIS Microsoft Windows 11 Benchmark (Account Policies); NIST SP 800-63B"
+ },
+ {
+  "id": "CW-PWD-013",
+  "title": "Local accounts not applicable on a domain controller",
+  "type": "Finding",
+  "severity": "INFO",
+  "module": "password_policy",
+  "reference": ""
+ },
+ {
+  "id": "CW-PWD-ERR",
+  "title": "Password policy unavailable",
+  "type": "Finding",
+  "severity": "INFO",
+  "module": "password_policy",
+  "reference": ""
+ },
+ {
+  "id": "CW-PWD-ERR1",
+  "title": "Reduced policy coverage",
+  "type": "Finding",
+  "severity": "INFO",
+  "module": "password_policy",
+  "reference": ""
+ },
+ {
+  "id": "CW-EXP-000",
+  "title": "Lab canaries removed",
+  "type": "Finding",
+  "severity": "INFO",
+  "module": "credential_exposure",
+  "reference": ""
+ },
+ {
+  "id": "CW-EXP-900",
+  "title": "Detection coverage on canary files",
+  "type": "check",
+  "severity": "HIGH",
+  "module": "credential_exposure",
+  "reference": ""
+ },
+ {
+  "id": "CW-EXP-901",
+  "title": "'Lab directory readable by broad groups' if readers else 'Lab directory restricted",
+  "type": "Finding",
+  "severity": "MEDIUM",
+  "module": "credential_exposure",
+  "reference": ""
+ },
+ {
+  "id": "CW-SEC-001",
+  "title": "Windows Defender status unavailable",
+  "type": "Finding",
+  "severity": "INFO",
+  "module": "security_config",
+  "reference": ""
+ },
+ {
+  "id": "CW-SEC-001",
+  "title": "Defender real-time protection",
+  "type": "check",
+  "severity": "HIGH",
+  "module": "security_config",
+  "reference": "MITRE T1562.001 Impair Defenses"
+ },
+ {
+  "id": "CW-SEC-002",
+  "title": "Defender tamper protection",
+  "type": "check",
+  "severity": "MEDIUM",
+  "module": "security_config",
+  "reference": "MITRE T1562.001"
+ },
+ {
+  "id": "CW-SEC-003",
+  "title": "Defender signature freshness",
+  "type": "check",
+  "severity": "MEDIUM",
+  "module": "security_config",
+  "reference": ""
+ },
+ {
+  "id": "CW-SEC-004",
+  "title": "Defender exclusions",
+  "type": "check",
+  "severity": "MEDIUM",
+  "module": "security_config",
+  "reference": ""
+ },
+ {
+  "id": "CW-SEC-020",
+  "title": "User Account Control enabled",
+  "type": "check",
+  "severity": "HIGH",
+  "module": "security_config",
+  "reference": "MITRE T1548.002"
+ },
+ {
+  "id": "CW-SEC-021",
+  "title": "UAC admin prompt behavior",
+  "type": "check",
+  "severity": "HIGH",
+  "module": "security_config",
+  "reference": "MITRE T1548.002"
+ },
+ {
+  "id": "CW-SEC-022",
+  "title": "UAC secure desktop",
+  "type": "check",
+  "severity": "LOW",
+  "module": "security_config",
+  "reference": ""
+ },
+ {
+  "id": "CW-SEC-030",
+  "title": "Remote Desktop exposure",
+  "type": "check",
+  "severity": "MEDIUM",
+  "module": "security_config",
+  "reference": "MITRE T1021.001"
+ },
+ {
+  "id": "CW-SEC-031",
+  "title": "RDP Network Level Authentication",
+  "type": "check",
+  "severity": "HIGH",
+  "module": "security_config",
+  "reference": "CIS Win11 Remote Desktop Services"
+ },
+ {
+  "id": "CW-SEC-040",
+  "title": "SMBv1 disabled",
+  "type": "check",
+  "severity": "HIGH",
+  "module": "security_config",
+  "reference": "MS17-010; MITRE T1210"
+ },
+ {
+  "id": "CW-SEC-040",
+  "title": "SMB configuration unavailable",
+  "type": "Finding",
+  "severity": "INFO",
+  "module": "security_config",
+  "reference": ""
+ },
+ {
+  "id": "CW-SEC-041",
+  "title": "SMB signing required",
+  "type": "check",
+  "severity": "MEDIUM",
+  "module": "security_config",
+  "reference": "MITRE T1557.001"
+ },
+ {
+  "id": "CW-SEC-042",
+  "title": "LLMNR disabled",
+  "type": "check",
+  "severity": "MEDIUM",
+  "module": "security_config",
+  "reference": "MITRE T1557.001"
+ },
+ {
+  "id": "CW-SEC-050",
+  "title": "PowerShell script block logging",
+  "type": "check",
+  "severity": "LOW",
+  "module": "security_config",
+  "reference": "MITRE T1059.001"
+ },
+ {
+  "id": "CW-SEC-051",
+  "title": "PowerShell 2.0 disabled",
+  "type": "check",
+  "severity": "MEDIUM",
+  "module": "security_config",
+  "reference": ""
+ },
+ {
+  "id": "CW-SEC-052",
+  "title": "PowerShell execution policy (LocalMachine)",
+  "type": "check",
+  "severity": "LOW",
+  "module": "security_config",
+  "reference": ""
+ },
+ {
+  "id": "CW-SEC-069",
+  "title": "OpenSSH Server present",
+  "type": "Finding",
+  "severity": "INFO",
+  "module": "security_config",
+  "reference": ""
+ },
+ {
+  "id": "CW-SEC-070",
+  "title": "Guest account disabled",
+  "type": "check",
+  "severity": "HIGH",
+  "module": "security_config",
+  "reference": "CIS Win11 Accounts"
+ },
+ {
+  "id": "CW-SEC-071",
+  "title": "Built-in Administrator disabled",
+  "type": "check",
+  "severity": "LOW",
+  "module": "security_config",
+  "reference": "MITRE T1078.003"
+ },
+ {
+  "id": "CW-SEC-072",
+  "title": "Local Administrators group size",
+  "type": "check",
+  "severity": "MEDIUM",
+  "module": "security_config",
+  "reference": "CIS Win11 User Rights; MITRE T1078"
+ },
+ {
+  "id": "CW-SEC-073",
+  "title": "Local account checks skipped on a domain controller",
+  "type": "Finding",
+  "severity": "INFO",
+  "module": "security_config",
+  "reference": ""
+ },
+ {
+  "id": "CW-SEC-080",
+  "title": "Writable directories in system PATH",
+  "type": "check",
+  "severity": "HIGH",
+  "module": "security_config",
+  "reference": "MITRE T1574.007"
+ },
+ {
+  "id": "CW-SEC-081",
+  "title": "Unquoted service paths",
+  "type": "check",
+  "severity": "MEDIUM",
+  "module": "security_config",
+  "reference": "MITRE T1574.009"
+ },
+ {
+  "id": "CW-SEC-010..012",
+  "title": "Firewall enabled (domain / private / public profile)",
+  "type": "check",
+  "severity": "HIGH",
+  "module": "security_config",
+  "reference": "CIS Win11 Windows Defender Firewall; MITRE T1562.004"
+ },
+ {
+  "id": "CW-SEC-060..068",
+  "title": "Unnecessary service running (Telnet, RemoteRegistry, SNMP, FTP, WebClient, UPnP, IIS, ...)",
+  "type": "check",
+  "severity": "HIGH/MEDIUM/LOW",
+  "module": "security_config",
+  "reference": "MITRE T1021"
+ },
+ {
+  "id": "CW-AD-000",
+  "title": "Host is not domain-joined",
+  "type": "Finding",
+  "severity": "INFO",
+  "module": "active_directory",
+  "reference": ""
+ },
+ {
+  "id": "CW-AD-000",
+  "title": "Active Directory could not be queried",
+  "type": "Finding",
+  "severity": "INFO",
+  "module": "active_directory",
+  "reference": ""
+ },
+ {
+  "id": "CW-AD-001",
+  "title": "Active Directory context",
+  "type": "Finding",
+  "severity": "INFO",
+  "module": "active_directory",
+  "reference": ""
+ },
+ {
+  "id": "CW-AD-002",
+  "title": "Fine-grained password policies present",
+  "type": "Finding",
+  "severity": "INFO",
+  "module": "active_directory",
+  "reference": ""
+ },
+ {
+  "id": "CW-AD-003",
+  "title": "Active Directory Certificate Services present",
+  "type": "Finding",
+  "severity": "INFO",
+  "module": "active_directory",
+  "reference": "SpecterOps: Certified Pre-Owned; MITRE ATT&CK T1649"
+ },
+ {
+  "id": "CW-AD-010",
+  "title": "Domain Admins membership size",
+  "type": "check",
+  "severity": "MEDIUM",
+  "module": "active_directory",
+  "reference": "MITRE ATT&CK T1078.002; Microsoft: Securing privileged access"
+ },
+ {
+  "id": "CW-AD-011",
+  "title": "Enterprise / Schema Admins membership",
+  "type": "check",
+  "severity": "MEDIUM",
+  "module": "active_directory",
+  "reference": "MITRE ATT&CK T1078.002"
+ },
+ {
+  "id": "CW-AD-012",
+  "title": "Legacy operator groups are empty",
+  "type": "check",
+  "severity": "MEDIUM",
+  "module": "active_directory",
+  "reference": "MITRE ATT&CK T1078.002; T1003.003"
+ },
+ {
+  "id": "CW-AD-013",
+  "title": "Protected Users group used for privileged accounts",
+  "type": "check",
+  "severity": "LOW",
+  "module": "active_directory",
+  "reference": "Microsoft: Protected Users security group"
+ },
+ {
+  "id": "CW-AD-020",
+  "title": "Kerberoastable user accounts (SPN on a user)",
+  "type": "check",
+  "severity": "HIGH/MEDIUM",
+  "module": "active_directory",
+  "reference": "MITRE ATT&CK T1558.003 Kerberoasting"
+ },
+ {
+  "id": "CW-AD-021",
+  "title": "AS-REP roastable accounts (pre-authentication disabled)",
+  "type": "check",
+  "severity": "HIGH",
+  "module": "active_directory",
+  "reference": "MITRE ATT&CK T1558.004 AS-REP Roasting"
+ },
+ {
+  "id": "CW-AD-022",
+  "title": "Accounts that do not require a password",
+  "type": "check",
+  "severity": "HIGH",
+  "module": "active_directory",
+  "reference": "MITRE ATT&CK T1078.002"
+ },
+ {
+  "id": "CW-AD-023",
+  "title": "Privileged accounts with non-expiring passwords",
+  "type": "check",
+  "severity": "MEDIUM",
+  "module": "active_directory",
+  "reference": "MITRE ATT&CK T1078.002"
+ },
+ {
+  "id": "CW-AD-024",
+  "title": "Accounts storing passwords with reversible encryption",
+  "type": "check",
+  "severity": "HIGH",
+  "module": "active_directory",
+  "reference": "MITRE ATT&CK T1003.003"
+ },
+ {
+  "id": "CW-AD-025",
+  "title": "Accounts restricted to DES Kerberos keys",
+  "type": "check",
+  "severity": "MEDIUM",
+  "module": "active_directory",
+  "reference": "MITRE ATT&CK T1558.003 Kerberoasting"
+ },
+ {
+  "id": "CW-AD-026",
+  "title": "Stale privileged accounts",
+  "type": "check",
+  "severity": "MEDIUM",
+  "module": "active_directory",
+  "reference": "MITRE ATT&CK T1078.002"
+ },
+ {
+  "id": "CW-AD-027",
+  "title": "Domain Guest account disabled",
+  "type": "check",
+  "severity": "HIGH",
+  "module": "active_directory",
+  "reference": "MITRE ATT&CK T1078.002"
+ },
+ {
+  "id": "CW-AD-028",
+  "title": "Built-in Administrator (RID 500) used recently",
+  "type": "Finding",
+  "severity": "INFO",
+  "module": "active_directory",
+  "reference": ""
+ },
+ {
+  "id": "CW-AD-030",
+  "title": "Unconstrained delegation (non-DC)",
+  "type": "check",
+  "severity": "HIGH",
+  "module": "active_directory",
+  "reference": "MITRE ATT&CK T1558; Microsoft: Kerberos delegation"
+ },
+ {
+  "id": "CW-AD-031",
+  "title": "Constrained delegation with protocol transition",
+  "type": "Finding",
+  "severity": "LOW",
+  "module": "active_directory",
+  "reference": "MITRE ATT&CK T1558"
+ },
+ {
+  "id": "CW-AD-040",
+  "title": "krbtgt password age",
+  "type": "check",
+  "severity": "HIGH",
+  "module": "active_directory",
+  "reference": "MITRE ATT&CK T1558.001"
+ },
+ {
+  "id": "CW-AD-041",
+  "title": "MachineAccountQuota",
+  "type": "check",
+  "severity": "MEDIUM",
+  "module": "active_directory",
+  "reference": "MITRE ATT&CK T1136.002"
+ },
+ {
+  "id": "CW-AD-042",
+  "title": "LAPS manages local administrator passwords",
+  "type": "check",
+  "severity": "MEDIUM/LOW",
+  "module": "active_directory",
+  "reference": "MITRE ATT&CK T1078.003; T1550.002"
+ },
+ {
+  "id": "CW-AD-043",
+  "title": "Domain functional level",
+  "type": "check",
+  "severity": "MEDIUM/LOW",
+  "module": "active_directory",
+  "reference": "Microsoft: Active Directory functional levels"
+ },
+ {
+  "id": "CW-AD-044",
+  "title": "Computers running unsupported Windows versions",
+  "type": "check",
+  "severity": "HIGH",
+  "module": "active_directory",
+  "reference": "MITRE ATT&CK T1210"
+ },
+ {
+  "id": "CW-AD-045",
+  "title": "External trusts enforce SID filtering",
+  "type": "check",
+  "severity": "MEDIUM",
+  "module": "active_directory",
+  "reference": "MITRE ATT&CK T1134.005"
+ },
+ {
+  "id": "CW-AD-046",
+  "title": "Pre-Windows 2000 Compatible Access excludes Everyone/Anonymous",
+  "type": "check",
+  "severity": "HIGH",
+  "module": "active_directory",
+  "reference": "MITRE ATT&CK T1087.002"
+ },
+ {
+  "id": "CW-AD-050",
+  "title": "LDAP server signing is required",
+  "type": "check",
+  "severity": "MEDIUM",
+  "module": "active_directory",
+  "reference": "MITRE ATT&CK T1557; Microsoft ADV190023"
+ },
+ {
+  "id": "CW-AD-051",
+  "title": "LDAP channel binding is enforced",
+  "type": "check",
+  "severity": "MEDIUM",
+  "module": "active_directory",
+  "reference": "MITRE ATT&CK T1557; Microsoft ADV190023"
+ },
+ {
+  "id": "CW-AD-052",
+  "title": "Netlogon secure channel enforcement (Zerologon)",
+  "type": "check",
+  "severity": "CRITICAL",
+  "module": "active_directory",
+  "reference": "CVE-2020-1472; MITRE ATT&CK T1210"
+ },
+ {
+  "id": "CW-AD-053",
+  "title": "SMB signing required on the domain controller",
+  "type": "check",
+  "severity": "HIGH",
+  "module": "active_directory",
+  "reference": "MITRE ATT&CK T1557.001"
+ },
+ {
+  "id": "CW-AD-054",
+  "title": "Print Spooler is not running on the domain controller",
+  "type": "check",
+  "severity": "HIGH",
+  "module": "active_directory",
+  "reference": "MITRE ATT&CK T1187; CVE-2021-34527"
+ },
+ {
+  "id": "CW-AD-060",
+  "title": "No Group Policy Preferences passwords (cpassword) in SYSVOL",
+  "type": "check",
+  "severity": "CRITICAL",
+  "module": "active_directory",
+  "reference": "MS14-025; MITRE ATT&CK T1552.006"
+ },
+ {
+  "id": "CW-AD-060",
+  "title": "SYSVOL not reachable",
+  "type": "Finding",
+  "severity": "INFO",
+  "module": "active_directory",
+  "reference": ""
+ },
+ {
+  "id": "CW-ADP-001",
+  "title": "Minimum password length (domain)",
+  "type": "check",
+  "severity": "INFO",
+  "module": "active_directory",
+  "reference": "CIS Microsoft Windows 11 Benchmark (Account Policies); NIST SP 800-63B"
+ },
+ {
+  "id": "CW-ADP-002",
+  "title": "Password complexity requirement (domain)",
+  "type": "check",
+  "severity": "MEDIUM/LOW",
+  "module": "active_directory",
+  "reference": "CIS Microsoft Windows 11 Benchmark (Account Policies); NIST SP 800-63B"
+ },
+ {
+  "id": "CW-ADP-003",
+  "title": "Maximum password age (domain)",
+  "type": "check",
+  "severity": "LOW",
+  "module": "active_directory",
+  "reference": "CIS Microsoft Windows 11 Benchmark (Account Policies); NIST SP 800-63B"
+ },
+ {
+  "id": "CW-ADP-004",
+  "title": "Minimum password age (domain)",
+  "type": "check",
+  "severity": "LOW",
+  "module": "active_directory",
+  "reference": "CIS Microsoft Windows 11 Benchmark (Account Policies); NIST SP 800-63B"
+ },
+ {
+  "id": "CW-ADP-005",
+  "title": "Password history (domain)",
+  "type": "check",
+  "severity": "MEDIUM/LOW",
+  "module": "active_directory",
+  "reference": "CIS Microsoft Windows 11 Benchmark (Account Policies); NIST SP 800-63B"
+ },
+ {
+  "id": "CW-ADP-006",
+  "title": "Account lockout threshold (domain)",
+  "type": "check",
+  "severity": "INFO",
+  "module": "active_directory",
+  "reference": "CIS Microsoft Windows 11 Benchmark (Account Policies); NIST SP 800-63B"
+ },
+ {
+  "id": "CW-ADP-007",
+  "title": "Account lockout duration (domain)",
+  "type": "check",
+  "severity": "LOW",
+  "module": "active_directory",
+  "reference": "CIS Microsoft Windows 11 Benchmark (Account Policies); NIST SP 800-63B"
+ },
+ {
+  "id": "CW-ADP-008",
+  "title": "Reset lockout counter window (domain)",
+  "type": "check",
+  "severity": "LOW",
+  "module": "active_directory",
+  "reference": "CIS Microsoft Windows 11 Benchmark (Account Policies); NIST SP 800-63B"
+ },
+ {
+  "id": "CW-ADP-009",
+  "title": "Reversible password encryption (domain)",
+  "type": "check",
+  "severity": "CRITICAL",
+  "module": "active_directory",
+  "reference": "CIS Microsoft Windows 11 Benchmark (Account Policies); NIST SP 800-63B"
+ },
+ {
+  "id": "CW-ADS-000",
+  "title": "No plaintext secrets in SYSVOL logon scripts",
+  "type": "Finding",
+  "severity": "INFO",
+  "module": "active_directory",
+  "reference": ""
+ }
+]

@@ -1,0 +1,10 @@
+* text=auto
+*.ps1 text eol=lf
+*.py text eol=lf
+*.png binary
+*.ico binary
+*.woff2 binary
+*.exe binary
+*.zip binary
+site/src/data/*.json linguist-generated=true
+docs/FINDINGS_CATALOG.md linguist-generated=true

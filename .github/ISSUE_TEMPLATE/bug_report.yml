@@ -1,0 +1,25 @@
+name: Bug report
+description: Something does not work as documented
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Please **do not paste real secrets, hostnames or SIDs**. For security problems in CREDWATCH itself use *Security → Report a vulnerability* instead."
+  - type: input
+    id: version
+    attributes: { label: CREDWATCH version, placeholder: "1.1.0 (CREDWATCH.exe --version)" }
+    validations: { required: true }
+  - type: input
+    id: os
+    attributes: { label: Windows version / role, placeholder: "Windows 11 23H2 workstation, Windows Server 2019 DC, domain member…" }
+    validations: { required: true }
+  - type: dropdown
+    id: elevated
+    attributes: { label: Run as Administrator?, options: ["Yes", "No"] }
+  - type: textarea
+    id: what
+    attributes: { label: What happened, description: What you did, what you expected, what you got (module, finding ID) }
+    validations: { required: true }
+  - type: textarea
+    id: logs
+    attributes: { label: Log excerpt, description: "From %LOCALAPPDATA%\\CREDWATCH\\logs\\credwatch.log (already scrubbed), or the exit code / stderr of the CLI", render: text }

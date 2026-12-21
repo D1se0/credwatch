@@ -1,0 +1,356 @@
+{
+ "order": [
+  "Initial Access",
+  "Execution",
+  "Persistence",
+  "Privilege Escalation",
+  "Defense Evasion",
+  "Credential Access",
+  "Discovery",
+  "Lateral Movement"
+ ],
+ "techniques": [
+  {
+   "id": "T1003.001",
+   "name": "OS Credential Dumping: LSASS Memory",
+   "tactic": "Credential Access",
+   "checks": [
+    "CW-WSEC-010",
+    "CW-WSEC-011"
+   ]
+  },
+  {
+   "id": "T1003.003",
+   "name": "OS Credential Dumping: NTDS",
+   "tactic": "Credential Access",
+   "checks": [
+    "CW-AD-012",
+    "CW-AD-024"
+   ]
+  },
+  {
+   "id": "T1003.005",
+   "name": "OS Credential Dumping: Cached Domain Credentials",
+   "tactic": "Credential Access",
+   "checks": [
+    "CW-WSEC-021"
+   ]
+  },
+  {
+   "id": "T1021",
+   "name": "Remote Services",
+   "tactic": "Lateral Movement",
+   "checks": [
+    "CW-SEC-030",
+    "CW-SEC-060..068"
+   ]
+  },
+  {
+   "id": "T1021.001",
+   "name": "Remote Services: Remote Desktop Protocol",
+   "tactic": "Lateral Movement",
+   "checks": [
+    "CW-SEC-030"
+   ]
+  },
+  {
+   "id": "T1059.001",
+   "name": "Command and Scripting Interpreter: PowerShell",
+   "tactic": "Execution",
+   "checks": [
+    "CW-SEC-050"
+   ]
+  },
+  {
+   "id": "T1078",
+   "name": "Valid Accounts",
+   "tactic": "Defense Evasion",
+   "checks": [
+    "CW-AD-010",
+    "CW-AD-011",
+    "CW-AD-012",
+    "CW-AD-022",
+    "CW-AD-023",
+    "CW-AD-026",
+    "CW-AD-027",
+    "CW-AD-042",
+    "CW-PWD-010",
+    "CW-SEC-071",
+    "CW-SEC-072"
+   ]
+  },
+  {
+   "id": "T1078.002",
+   "name": "Valid Accounts: Domain Accounts",
+   "tactic": "Defense Evasion",
+   "checks": [
+    "CW-AD-010",
+    "CW-AD-011",
+    "CW-AD-012",
+    "CW-AD-022",
+    "CW-AD-023",
+    "CW-AD-026",
+    "CW-AD-027"
+   ]
+  },
+  {
+   "id": "T1078.003",
+   "name": "Valid Accounts: Local Accounts",
+   "tactic": "Defense Evasion",
+   "checks": [
+    "CW-AD-042",
+    "CW-PWD-010",
+    "CW-SEC-071"
+   ]
+  },
+  {
+   "id": "T1087",
+   "name": "Account Discovery",
+   "tactic": "Discovery",
+   "checks": [
+    "CW-AD-046",
+    "CW-WSEC-015"
+   ]
+  },
+  {
+   "id": "T1087.002",
+   "name": "Account Discovery: Domain Account",
+   "tactic": "Discovery",
+   "checks": [
+    "CW-AD-046"
+   ]
+  },
+  {
+   "id": "T1110",
+   "name": "Brute Force",
+   "tactic": "Credential Access",
+   "checks": [
+    "CW-AUTH-NNN"
+   ]
+  },
+  {
+   "id": "T1110.001",
+   "name": "Brute Force: Password Guessing",
+   "tactic": "Credential Access",
+   "checks": [
+    "CW-AUTH-NNN"
+   ]
+  },
+  {
+   "id": "T1110.003",
+   "name": "Brute Force: Password Spraying",
+   "tactic": "Credential Access",
+   "checks": [
+    "CW-AUTH-NNN"
+   ]
+  },
+  {
+   "id": "T1133",
+   "name": "External Remote Services",
+   "tactic": "Initial Access",
+   "checks": [
+    "CW-AUTH-NNN"
+   ]
+  },
+  {
+   "id": "T1134.005",
+   "name": "Access Token Manipulation: SID-History Injection",
+   "tactic": "Privilege Escalation",
+   "checks": [
+    "CW-AD-045"
+   ]
+  },
+  {
+   "id": "T1136.002",
+   "name": "Create Account: Domain Account",
+   "tactic": "Persistence",
+   "checks": [
+    "CW-AD-041"
+   ]
+  },
+  {
+   "id": "T1187",
+   "name": "Forced Authentication",
+   "tactic": "Credential Access",
+   "checks": [
+    "CW-AD-054"
+   ]
+  },
+  {
+   "id": "T1210",
+   "name": "Exploitation of Remote Services",
+   "tactic": "Lateral Movement",
+   "checks": [
+    "CW-AD-044",
+    "CW-AD-052",
+    "CW-SEC-040"
+   ]
+  },
+  {
+   "id": "T1548.002",
+   "name": "Abuse Elevation Control: Bypass User Account Control",
+   "tactic": "Privilege Escalation",
+   "checks": [
+    "CW-SEC-020",
+    "CW-SEC-021"
+   ]
+  },
+  {
+   "id": "T1550",
+   "name": "Use Alternate Authentication Material",
+   "tactic": "Lateral Movement",
+   "checks": [
+    "CW-AD-042"
+   ]
+  },
+  {
+   "id": "T1550.002",
+   "name": "Use Alternate Authentication Material: Pass the Hash",
+   "tactic": "Lateral Movement",
+   "checks": [
+    "CW-AD-042"
+   ]
+  },
+  {
+   "id": "T1552.001",
+   "name": "Unsecured Credentials: Credentials In Files",
+   "tactic": "Credential Access",
+   "checks": [
+    "CW-CRED-NNN"
+   ]
+  },
+  {
+   "id": "T1552.002",
+   "name": "Unsecured Credentials: Credentials in Registry",
+   "tactic": "Credential Access",
+   "checks": [
+    "CW-WSEC-022"
+   ]
+  },
+  {
+   "id": "T1552.006",
+   "name": "Unsecured Credentials: Group Policy Preferences",
+   "tactic": "Credential Access",
+   "checks": [
+    "CW-AD-060"
+   ]
+  },
+  {
+   "id": "T1555.004",
+   "name": "Credentials from Password Stores: Windows Credential Manager",
+   "tactic": "Credential Access",
+   "checks": [
+    "CW-WSEC-001",
+    "CW-WSEC-002"
+   ]
+  },
+  {
+   "id": "T1557",
+   "name": "Adversary-in-the-Middle",
+   "tactic": "Credential Access",
+   "checks": [
+    "CW-AD-050",
+    "CW-AD-051",
+    "CW-AD-053",
+    "CW-SEC-041",
+    "CW-SEC-042",
+    "CW-WSEC-013"
+   ]
+  },
+  {
+   "id": "T1557.001",
+   "name": "Adversary-in-the-Middle: LLMNR/NBT-NS Poisoning and SMB Relay",
+   "tactic": "Credential Access",
+   "checks": [
+    "CW-AD-053",
+    "CW-SEC-041",
+    "CW-SEC-042",
+    "CW-WSEC-013"
+   ]
+  },
+  {
+   "id": "T1558",
+   "name": "Steal or Forge Kerberos Tickets",
+   "tactic": "Credential Access",
+   "checks": [
+    "CW-AD-020",
+    "CW-AD-021",
+    "CW-AD-025",
+    "CW-AD-030",
+    "CW-AD-031",
+    "CW-AD-040",
+    "CW-AUTH-NNN",
+    "CW-WSEC-020"
+   ]
+  },
+  {
+   "id": "T1558.001",
+   "name": "Steal or Forge Kerberos Tickets: Golden Ticket",
+   "tactic": "Credential Access",
+   "checks": [
+    "CW-AD-040"
+   ]
+  },
+  {
+   "id": "T1558.003",
+   "name": "Steal or Forge Kerberos Tickets: Kerberoasting",
+   "tactic": "Credential Access",
+   "checks": [
+    "CW-AD-020",
+    "CW-AD-025",
+    "CW-AUTH-NNN",
+    "CW-WSEC-020"
+   ]
+  },
+  {
+   "id": "T1558.004",
+   "name": "Steal or Forge Kerberos Tickets: AS-REP Roasting",
+   "tactic": "Credential Access",
+   "checks": [
+    "CW-AD-021",
+    "CW-AUTH-NNN"
+   ]
+  },
+  {
+   "id": "T1562.001",
+   "name": "Impair Defenses: Disable or Modify Tools",
+   "tactic": "Defense Evasion",
+   "checks": [
+    "CW-SEC-001",
+    "CW-SEC-002"
+   ]
+  },
+  {
+   "id": "T1562.004",
+   "name": "Impair Defenses: Disable or Modify System Firewall",
+   "tactic": "Defense Evasion",
+   "checks": [
+    "CW-SEC-010..012"
+   ]
+  },
+  {
+   "id": "T1574.007",
+   "name": "Hijack Execution Flow: Path Interception by PATH Environment Variable",
+   "tactic": "Persistence",
+   "checks": [
+    "CW-SEC-080"
+   ]
+  },
+  {
+   "id": "T1574.009",
+   "name": "Hijack Execution Flow: Path Interception by Unquoted Path",
+   "tactic": "Persistence",
+   "checks": [
+    "CW-SEC-081"
+   ]
+  },
+  {
+   "id": "T1649",
+   "name": "Steal or Forge Authentication Certificates",
+   "tactic": "Credential Access",
+   "checks": [
+    "CW-AD-003"
+   ]
+  }
+ ]
+}

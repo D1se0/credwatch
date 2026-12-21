@@ -1,0 +1,21 @@
+{
+ "version": "1.1.0",
+ "repo": "D1se0/credwatch",
+ "files": [
+  {
+   "name": "CREDWATCH.exe",
+   "sha256": "84274d5cbaef200f17ce391dac399cfc4ccb992c0701508663e896aeea40b62c",
+   "size": "47.0 MB"
+  },
+  {
+   "name": "CREDWATCH-cli.exe",
+   "sha256": "4f1527d12d628788d27cd456a93016b023b96572bd6e645911b8e6b551e920d1",
+   "size": "8.5 MB"
+  },
+  {
+   "name": "CREDWATCH-1.1.0-portable.zip",
+   "sha256": "a9052a5ce357c303d495a38cf2b69cdb3eb148690500b571c0b7182638f67e29",
+   "size": "55.0 MB"
+  }
+ ]
+}

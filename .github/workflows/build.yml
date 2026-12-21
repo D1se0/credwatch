@@ -1,0 +1,28 @@
+name: Build executables (reproducibility check)
+
+# Manual workflow: builds the executables from source on a clean Windows runner and uploads them as an artifact,
+# so anyone can compare a fresh build with a published release.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    env:
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements-dev.txt
+      - run: ./build/build_windows.ps1 -Python python -SkipTests
+        shell: pwsh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: credwatch-windows-build
+          path: release/*

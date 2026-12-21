@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+build/work/
+dist/
+*.spec.bak
+
+# Node (website)
+site/node_modules/
+site/dist/
+*.tsbuildinfo
+
+# Release binaries are published as GitHub release assets, not committed to main
+release/
+*.exe
+*.zip
+
+# Local artefacts
+real/
+snaps/
+*.log
+.DS_Store
+Thumbs.db
