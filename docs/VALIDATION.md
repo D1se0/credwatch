@@ -32,7 +32,7 @@ Sampled the sockets of every CREDWATCH process during a full audit of each execu
 
 ## Automated tests
 
-165 tests (unit, edge-case, real-host, GUI, static quality gates) with 95% coverage; the website has its own 38 tests plus a real-browser QA pass. Six static gates (no network libraries, registry never written, files written only by known modules, processes only via `core.winutil`, no `shell=True`/`eval`, AD collector free of write verbs) each fail on an injected violation.
+167 tests (unit, edge-case, real-host, GUI, static quality gates) with 95% coverage; the website has its own 38 tests plus a real-browser QA pass. Six static gates (no network libraries, registry never written, files written only by known modules, processes only via `core.winutil`, no `shell=True`/`eval`, AD collector free of write verbs) each fail on an injected violation.
 
 ## Bugs the validation found (all fixed)
 

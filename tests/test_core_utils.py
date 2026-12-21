@@ -177,3 +177,13 @@ def test_app_dir_in_frozen_build_is_the_exe_folder(monkeypatch, tmp_path):
     monkeypatch.setattr(sys, "frozen", True, raising=False)
     monkeypatch.setattr(sys, "executable", str(tmp_path / "CREDWATCH.exe"))
     assert paths.app_dir() == tmp_path.resolve()
+
+
+# ------------------------------------------------------------------ regressions found by CI on a hosted runner
+def test_network_interfaces_drop_null_addresses(monkeypatch):
+    """CI: an adapter without gateway made PowerShell emit [null]; ', '.join([None]) crashed the System page."""
+    import core.system_info as si
+    monkeypatch.setattr(si, "powershell_json", lambda *a, **k: [{"name": "Eth", "status": "Up", "mac": "00", "ipv4": ["10.0.0.5", None], "gateway": [None]},
+                                                               {"name": "Lo", "status": "Up", "mac": None, "ipv4": None, "gateway": None}])
+    nets = si.network_interfaces()
+    assert nets[0]["ipv4"] == ["10.0.0.5"] and nets[0]["gateway"] == [] and nets[1]["ipv4"] == []

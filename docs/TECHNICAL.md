@@ -46,7 +46,7 @@ CREDWATCH/
 │  └─ ad_collector.ps1          read-only LDAP collector (ADSI), packaged with the EXE
 ├─ interface/                   PySide6: styles, icons, components, state (worker thread), pages, dashboard, dialogs
 ├─ build/                       credwatch.spec, assets.py, build_windows.ps1, README_DIST.txt
-├─ tests/                       165 tests (§8)
+├─ tests/                       167 tests (§8)
 ├─ tools/                       catalog / banner generators, UI snapshot tool, validation/ (real-machine harnesses)
 ├─ site/                        interactive website (React + TypeScript + Vite), deployed to GitHub Pages
 └─ docs/                        manual, this document, findings catalog, traceability, validation evidence, examples
@@ -123,7 +123,7 @@ Only `Status.FAIL` counts. `penalty(sev) = min(cap[sev], weight[sev] × failed[s
 `score = max(0, 100 − Σ penalty)`; grades ≥ 90 Excellent, ≥ 75 Good, ≥ 50 Fair, ≥ 25 Poor, else Critical (`core/risk_analyzer.py`).
 ERROR results are counted separately (*not verified*). Simulation findings are INFO and never scored. The score is a communication aid, not a compliance metric.
 
-## 8. Testing strategy (165 tests, 95 % statement coverage)
+## 8. Testing strategy (167 tests, 95 % statement coverage)
 
 | File | Tests | Focus |
 |---|---|---|

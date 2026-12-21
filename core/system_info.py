@@ -95,7 +95,7 @@ def network_interfaces() -> list[dict]:
     out = []
     for i in as_list(data):
         out.append({"name": i.get("name"), "status": i.get("status"), "mac": i.get("mac"),
-                    "ipv4": as_list(i.get("ipv4")), "gateway": as_list(i.get("gateway"))})
+                    "ipv4": [str(x) for x in as_list(i.get("ipv4")) if x], "gateway": [str(x) for x in as_list(i.get("gateway")) if x]})
     return out
 
 

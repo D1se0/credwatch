@@ -164,3 +164,15 @@ def test_pages_survive_partial_and_failed_results(win):
     assert win.pages[5].cov.value.text() == "–"
     for i in range(10):
         win.go(i); pump(20); win.grab()
+
+
+def test_system_page_tolerates_null_gateway_and_one_broken_page_does_not_stop_the_others(win, monkeypatch):
+    from core.models import ModuleResult
+    win.state.results["system_info"] = ModuleResult("system_info", "S", [], data={"hostname": "h", "windows": {}, "memory": {}, "user": {}, "uac": {}, "firewall": {}, "defender": {},
+                                                                                 "network": [{"name": "Eth", "status": "Up", "ipv4": [None], "gateway": [None, None]}], "privileges": []})
+    win.pages[1].refresh()                                   # used to raise TypeError
+    calls = []
+    monkeypatch.setattr(win.pages[1], "refresh", lambda: (_ for _ in ()).throw(RuntimeError("boom")))
+    monkeypatch.setattr(win.pages[2], "refresh", lambda: calls.append("cred"))
+    win._refresh_all()                                       # page 1 explodes, page 2 must still refresh
+    assert calls == ["cred"]

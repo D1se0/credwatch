@@ -6,6 +6,7 @@ from PySide6.QtGui import QCloseEvent
 from PySide6.QtWidgets import (QButtonGroup, QFrame, QHBoxLayout, QMainWindow, QProgressBar, QPushButton, QSizePolicy, QStackedWidget, QVBoxLayout, QWidget)
 
 from core import APP_NAME, VERSION
+from core.logger import get_logger
 from core.models import Severity, Status
 from interface import dialogs
 from interface.components import Card, ScoreGauge, SeverityBar, StatCard, button, label
@@ -200,7 +201,10 @@ class MainWindow(QMainWindow):
 
     def _refresh_all(self) -> None:
         for p in self.pages:
-            p.refresh()
+            try:
+                p.refresh()
+            except Exception:  # noqa: BLE001 - isolate pages: a rendering bug in one must not stop the others updating
+                get_logger("ui").exception("page refresh failed: %s", type(p).__name__)
 
     def _on_progress(self, key: str, msg: str, pct: int) -> None:
         self.dash.on_progress(key, msg, pct)

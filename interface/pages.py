@@ -165,7 +165,9 @@ class SystemPage(Page):
             else [("Status", df["error"], "warn")])
         rows = []
         for i in d.get("network", []):
-            rows.append((i.get("name"), f"{', '.join(i.get('ipv4') or ['no IPv4'])} · {i.get('status')} · gw {', '.join(i.get('gateway') or ['-'])}"))
+            v4 = [str(x) for x in (i.get("ipv4") or []) if x] or ["no IPv4"]
+            gw = [str(x) for x in (i.get("gateway") or []) if x] or ["-"]
+            rows.append((i.get("name"), f"{', '.join(v4)} · {i.get('status')} · gw {', '.join(gw)}"))
         self.net.set_rows(rows or [("Interfaces", "none detected")])
         self.priv.set_rows([(p["name"], p["state"], "ok" if p["state"].lower().startswith(("enabled", "habilit")) else "") for p in d.get("privileges", [])][:30]
                            or [("Privileges", "unavailable")])

@@ -9,7 +9,7 @@
 [![Web](https://img.shields.io/badge/web-online-3ddc84?logo=githubpages&logoColor=white)](https://d1se0.github.io/credwatch/)
 ![Plataforma](https://img.shields.io/badge/Windows-10%20%C2%B7%2011%20%C2%B7%20Server%202019%2B-0078D4?logo=windows&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-165%20OK-3ddc84)
+![Tests](https://img.shields.io/badge/tests-167%20OK-3ddc84)
 ![Cobertura](https://img.shields.io/badge/cobertura-95%-3ddc84)
 ![Solo lectura](https://img.shields.io/badge/modo-solo%20lectura-ff7a1a)
 ![Telemetría](https://img.shields.io/badge/telemetr%C3%ADa-ninguna-ff7a1a)
@@ -153,7 +153,7 @@ Ejemplos (datos ficticios): [`docs/examples/`](docs/examples).
 |---|---|
 | Windows 11 Pro 26H2 (grupo de trabajo) — elevado y usuario estándar, GUI en el escritorio real | 32/32 comprobaciones de release · auditoría completa ≈ 12 s |
 | Controlador de dominio Windows Server 2019, 101.631 cuentas de AD, **sin Python instalado** | 30/30 comprobaciones, 12 validaciones cruzadas contra el módulo oficial de AD · módulo AD ≈ 12 s |
-| Tests unitarios / componentes / gates de calidad | 165 OK, cobertura 95% |
+| Tests unitarios / componentes / gates de calidad | 167 OK, cobertura 95% |
 
 Detalle y límites honestos (una sola build por familia de SO, sin firmar, bloqueos 4740 y spraying remoto verificados con eventos sintéticos…): [VALIDATION.md](docs/VALIDATION.md) · [REQUIREMENTS_TRACEABILITY.md](docs/REQUIREMENTS_TRACEABILITY.md).
 
@@ -177,7 +177,7 @@ Windows 10/11 o Server 2019+, x64, **Python 3.12 de python.org** (el Python de l
 
 ```powershell
 python -m venv .venv ; .\.venv\Scripts\pip install -r requirements-dev.txt
-.\.venv\Scripts\python -m pytest                      # 165 tests
+.\.venv\Scripts\python -m pytest                      # 167 tests
 .\.venv\Scripts\python main.py --demo                 # GUI con datos ficticios
 .\build\build_windows.ps1 -Python .\.venv\Scripts\python.exe   # tests + PyInstaller + smoke tests + zip portable + SHA256
 ```
