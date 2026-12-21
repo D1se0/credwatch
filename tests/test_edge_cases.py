@@ -185,7 +185,13 @@ def test_broad_readers_reports_exactly_the_grants_we_set(tmp_path, grants, expec
         r = subprocess.run(["icacls", str(folder), *grants], capture_output=True, text=True)
         assert r.returncode == 0, f"icacls failed: {r.stdout} {r.stderr}"
     got = cc.broad_readers(folder)
-    assert got == sorted(expected), f"grants={grants} expected={sorted(expected)} got={got}"
+    if got != sorted(expected):
+        import subprocess
+        dump = subprocess.run(["icacls", str(folder)], capture_output=True, text=True).stdout
+        raw = subprocess.run(["powershell", "-NoProfile", "-Command", f"(Get-Acl -LiteralPath '{folder}').Access | Format-List IdentityReference,FileSystemRights,AccessControlType | Out-String"],
+                             capture_output=True, text=True).stdout
+        pytest.fail(f"grants={grants} expected={sorted(expected)} got={got}\n--- icacls:\n{dump}\n--- Get-Acl:\n{raw}")
+    assert got == sorted(expected)
 
 
 @win_only

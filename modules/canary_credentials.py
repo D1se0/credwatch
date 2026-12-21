@@ -127,9 +127,11 @@ def scan_canaries(roots: list[Path], max_files: int = 5000) -> list[CanaryHit]:
 
 def broad_readers(path: Path) -> list[str]:
     """Broad principals (Everyone/Users/Authenticated Users) with read access to ``path`` (ACL metadata)."""
+    # Ask .NET for the rules already as SIDs: no account-name lookup (Translate fails/varies on some hosts and was silently skipped).
     script = ("$sids='S-1-1-0','S-1-5-11','S-1-5-32-545','S-1-5-4';$rx='Read|Modify|FullControl|ListDirectory';"
-              f"@(foreach($a in (Get-Acl -LiteralPath '{str(path).replace(chr(39), chr(39) * 2)}').Access){{"
-              "if($a.AccessControlType -eq 'Allow'){try{$s=$a.IdentityReference.Translate([Security.Principal.SecurityIdentifier]).Value}catch{continue};"
+              f"$acl=Get-Acl -LiteralPath '{str(path).replace(chr(39), chr(39) * 2)}';"
+              "@(foreach($a in $acl.GetAccessRules($true,$true,[Security.Principal.SecurityIdentifier])){"
+              "if($a.AccessControlType -eq 'Allow'){$s=$a.IdentityReference.Value;"
               "if(($sids -contains $s) -and ($a.FileSystemRights.ToString() -match $rx)){$s}}}) | ConvertTo-Json -Compress")
     return sorted({BROAD_SIDS.get(s, s) for s in as_list(powershell_json(script)) if isinstance(s, str)})
 
