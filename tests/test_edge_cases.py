@@ -154,16 +154,45 @@ def test_canary_edge_cases(tmp_path):
     assert cc.scan_canaries([tmp_path], max_files=1) == [] or len(cc.scan_canaries([tmp_path], max_files=1)) <= 1
 
 
+def _set_acl(folder: Path, *grants: str) -> None:
+    """Replace the folder's ACL with: current user full control + the given icacls grants (by SID, so it is locale independent)."""
+    import subprocess
+    from core.system_info import current_user
+    sid = current_user()["sid"]                        # the SID works on workgroup, domain and any language ("WORKGROUP\\user" does not resolve)
+    assert sid and sid.startswith("S-1-"), f"could not determine the current user's SID: {sid!r}"
+    cmd = ["icacls", str(folder), "/inheritance:r", "/grant:r", f"*{sid}:(OI)(CI)F", *grants]
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    assert r.returncode == 0, f"icacls failed: {r.stdout} {r.stderr}"
+
+
 @win_only
-@pytest.mark.host_specific
-def test_broad_readers_real_acl(tmp_path):
-    assert cc.broad_readers(tmp_path) == []                    # %TEMP% under the user profile is not world-readable
-    if not os.environ.get("CI"):         # hosted CI images use a different ACL layout; verified with icacls on a real desktop
-        assert "Users" in cc.broad_readers(Path(os.environ["SystemRoot"]))   # C:\Windows is readable by Users
-    assert "Interactive users" in cc.broad_readers(Path(r"C:\Users\Public"))   # Public grants INTERACTIVE, not Users/Everyone
-    assert cc.broad_readers(Path(os.environ["LOCALAPPDATA"])) == []             # per-user profile data
-    quote = tmp_path / "it's"; quote.mkdir()
-    assert isinstance(cc.broad_readers(quote), list)           # single quote in path must not break the PowerShell command
+@pytest.mark.parametrize("grants,expected", [
+    ([], []),                                                              # owner only
+    (["/grant", "*S-1-1-0:(OI)(CI)R"], ["Everyone"]),
+    (["/grant", "*S-1-5-32-545:(OI)(CI)RX"], ["Users"]),
+    (["/grant", "*S-1-5-11:(OI)(CI)M"], ["Authenticated Users"]),
+    (["/grant", "*S-1-5-4:(OI)(CI)RX"], ["Interactive users"]),
+    (["/grant", "*S-1-1-0:(OI)(CI)W"], []),                                # write-only is not read access
+    (["/deny", "*S-1-1-0:(OI)(CI)R"], []),                                 # deny entries never count as exposure
+    (["/grant", "*S-1-1-0:(OI)(CI)R", "/grant", "*S-1-5-32-545:(OI)(CI)R"], ["Everyone", "Users"]),
+])
+def test_broad_readers_reports_exactly_the_grants_we_set(tmp_path, grants, expected):
+    """Deterministic: builds its own ACLs, so it does not depend on the Windows image (C:\\Windows, Public...)."""
+    folder = tmp_path / "acl"; folder.mkdir()
+    _set_acl(folder)
+    if grants:
+        import subprocess
+        r = subprocess.run(["icacls", str(folder), *grants], capture_output=True, text=True)
+        assert r.returncode == 0, f"icacls failed: {r.stdout} {r.stderr}"
+    got = cc.broad_readers(folder)
+    assert got == sorted(expected), f"grants={grants} expected={sorted(expected)} got={got}"
+
+
+@win_only
+def test_broad_readers_is_robust_to_quotes_and_missing_paths(tmp_path):
+    quote = tmp_path / "it's"; quote.mkdir(); _set_acl(quote, "/grant", "*S-1-1-0:(OI)(CI)R")
+    assert cc.broad_readers(quote) == ["Everyone"]              # a single quote in the path must not break the PowerShell command
+    assert cc.broad_readers(tmp_path / "does-not-exist") == []
 
 
 def test_exposure_outside_lab_and_missed_detection(tmp_path, monkeypatch):

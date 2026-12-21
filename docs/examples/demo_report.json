@@ -608,7 +608,7 @@
         "failed_total": 24,
         "success_total": 120,
         "hours": 24,
-        "event_count": 167,
+        "event_count": 175,
         "is_domain_controller": true,
         "truncated": {}
       },

@@ -2,7 +2,7 @@
 
 Each requirement of the original brief, its status, the evidence and what is **not** covered.
 Status: ✅ done and verified · ◑ done with stated limits · ✗ not done.
-Evidence: see [VALIDATION.md](VALIDATION.md) and the harnesses in `tools/validation/`. Test counts refer to the final suite (167 tests, 95% coverage).
+Evidence: see [VALIDATION.md](VALIDATION.md) and the harnesses in `tools/validation/`. Test counts refer to the final suite (175 tests, 95% coverage).
 
 > **Version 1.1** added module 8 (Active Directory), Kerberos/NTLM detections, MITRE ATT&CK mapping, baseline compare, Markdown export and demo mode. Section 9b below tracks them.
 
@@ -102,7 +102,7 @@ Test environments: Windows 11 Pro 26H2 (build 26300, workgroup, Spanish) and a W
 |---|---|
 | Source code, organized | `CREDWATCH/` (+ `release/CREDWATCH-1.0.0-source.zip`) |
 | GUI app, all modules | `release/CREDWATCH.exe`, `interface/`, `modules/` |
-| Tests executed | 167 passed, 95 % coverage; real-machine harnesses in `tools/validation/`, results in VALIDATION.md |
+| Tests executed | 175 passed, 95 % coverage; real-machine harnesses in `tools/validation/`, results in VALIDATION.md |
 | Executable | `release/CREDWATCH.exe`, `release/CREDWATCH-cli.exe`, portable zip |
 | Technical documentation, user manual | `docs/TECHNICAL.md`, `docs/USER_MANUAL.md`, `docs/FINDINGS_CATALOG.md` |
 | Example HTML report | `docs/examples/example_report.html` (+ JSON, CSV) |

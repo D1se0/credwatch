@@ -9,7 +9,7 @@
 [![Website](https://img.shields.io/badge/website-live-3ddc84?logo=githubpages&logoColor=white)](https://d1se0.github.io/credwatch/)
 ![Platform](https://img.shields.io/badge/Windows-10%20%C2%B7%2011%20%C2%B7%20Server%202019%2B-0078D4?logo=windows&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-167%20passing-3ddc84)
+![Tests](https://img.shields.io/badge/tests-175%20passing-3ddc84)
 ![Coverage](https://img.shields.io/badge/coverage-95%-3ddc84)
 ![Read-only](https://img.shields.io/badge/mode-read--only-ff7a1a)
 ![Telemetry](https://img.shields.io/badge/telemetry-none-ff7a1a)
@@ -156,7 +156,7 @@ Examples (fictitious data): [`docs/examples/`](docs/examples) — [HTML](docs/ex
 |---|---|
 | Windows 11 Pro 26H2 (workgroup) — elevated & standard user, GUI on the real desktop | 32/32 release checks · full audit ≈ 12 s |
 | Windows Server 2019 domain controller, 101,631 AD accounts, **no Python installed** | 30/30 checks incl. 12 cross-validations against the official AD module · AD module ≈ 12 s |
-| Unit / component / quality-gate tests | 167 passing, 95% coverage |
+| Unit / component / quality-gate tests | 175 passing, 95% coverage |
 
 Details and honest limits (single OS build per family, not code-signed, 4740 lockouts and remote-IP spraying verified with synthetic events…): [VALIDATION.md](docs/VALIDATION.md) · [REQUIREMENTS_TRACEABILITY.md](docs/REQUIREMENTS_TRACEABILITY.md).
 
@@ -180,7 +180,7 @@ Windows 10/11 or Server 2019+, x64, **Python 3.12 from python.org** (the Microso
 
 ```powershell
 python -m venv .venv ; .\.venv\Scripts\pip install -r requirements-dev.txt
-.\.venv\Scripts\python -m pytest                      # 167 tests
+.\.venv\Scripts\python -m pytest                      # 175 tests
 .\.venv\Scripts\python main.py --demo                 # GUI on fictitious data
 .\build\build_windows.ps1 -Python .\.venv\Scripts\python.exe   # tests + PyInstaller + smoke tests + portable zip + SHA256
 ```
