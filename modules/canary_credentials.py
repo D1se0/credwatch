@@ -127,9 +127,10 @@ def scan_canaries(roots: list[Path], max_files: int = 5000) -> list[CanaryHit]:
 
 def broad_readers(path: Path) -> list[str]:
     """Broad principals (Everyone/Users/Authenticated Users) with read access to ``path`` (ACL metadata)."""
-    # Ask .NET for the rules already as SIDs: no account-name lookup (Translate fails/varies on some hosts and was silently skipped).
+    # Pure .NET, rules already as SIDs: no Get-Acl (its module fails to autoload on GitHub runners) and no account-name lookup.
     script = ("$sids='S-1-1-0','S-1-5-11','S-1-5-32-545','S-1-5-4';$rx='Read|Modify|FullControl|ListDirectory';"
-              f"$acl=Get-Acl -LiteralPath '{str(path).replace(chr(39), chr(39) * 2)}';"
+              f"$p='{str(path).replace(chr(39), chr(39) * 2)}';"
+              "$acl=if([IO.Directory]::Exists($p)){[IO.Directory]::GetAccessControl($p)}elseif([IO.File]::Exists($p)){[IO.File]::GetAccessControl($p)}else{return};"
               "@(foreach($a in $acl.GetAccessRules($true,$true,[Security.Principal.SecurityIdentifier])){"
               "if($a.AccessControlType -eq 'Allow'){$s=$a.IdentityReference.Value;"
               "if(($sids -contains $s) -and ($a.FileSystemRights.ToString() -match $rx)){$s}}}) | ConvertTo-Json -Compress")

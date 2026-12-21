@@ -43,11 +43,12 @@ def _smb() -> dict | None:
 
 
 def _writable_path_dirs() -> list[dict]:
+    # Pure .NET (no Get-Acl/Test-Path): those cmdlets live in modules that fail to autoload on some hosts (e.g. GitHub runners).
     script = (r"$sids='S-1-1-0','S-1-5-11','S-1-5-32-545';$rx='Write|Modify|FullControl|CreateFiles|AppendData';"
-              r"[Environment]::GetEnvironmentVariable('Path','Machine') -split ';' | Where-Object {$_ -and (Test-Path -LiteralPath $_)} | "
-              r"ForEach-Object { $p=$_; foreach($a in (Get-Acl -LiteralPath $p).Access){ if($a.AccessControlType -eq 'Allow'){ "
-              r"try{$s=$a.IdentityReference.Translate([Security.Principal.SecurityIdentifier]).Value}catch{continue}; "
-              r"if(($sids -contains $s) -and ($a.FileSystemRights.ToString() -match $rx)){ [pscustomobject]@{path=$p;sid=$s;rights=$a.FileSystemRights.ToString()} } } } } | ConvertTo-Json -Compress")
+              r"@([Environment]::GetEnvironmentVariable('Path','Machine') -split ';' | Where-Object {$_ -and [IO.Directory]::Exists($_)} | "
+              r"ForEach-Object { $p=$_; try{$rules=[IO.Directory]::GetAccessControl($p).GetAccessRules($true,$true,[Security.Principal.SecurityIdentifier])}catch{continue}; "
+              r"foreach($a in $rules){ if($a.AccessControlType -eq 'Allow'){ $s=$a.IdentityReference.Value; "
+              r"if(($sids -contains $s) -and ($a.FileSystemRights.ToString() -match $rx)){ [pscustomobject]@{path=$p;sid=$s;rights=$a.FileSystemRights.ToString()} } } } }) | ConvertTo-Json -Compress")
     return [x for x in as_list(powershell_json(script, 90)) if isinstance(x, dict)]
 
 

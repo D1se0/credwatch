@@ -166,7 +166,6 @@ def _set_acl(folder: Path, *grants: str) -> None:
 
 
 @win_only
-@pytest.mark.host_specific          # depends on how PowerShell reads ACLs on the host (Get-Acl returns nothing on GitHub runners)
 @pytest.mark.parametrize("grants,expected", [
     ([], []),                                                              # owner only
     (["/grant", "*S-1-1-0:(OI)(CI)R"], ["Everyone"]),
@@ -197,7 +196,6 @@ def test_broad_readers_reports_exactly_the_grants_we_set(tmp_path, grants, expec
 
 
 @win_only
-@pytest.mark.host_specific
 def test_broad_readers_is_robust_to_quotes_and_missing_paths(tmp_path):
     quote = tmp_path / "it's"; quote.mkdir(); _set_acl(quote, "/grant", "*S-1-1-0:(OI)(CI)R")
     assert cc.broad_readers(quote) == ["Everyone"]              # a single quote in the path must not break the PowerShell command
